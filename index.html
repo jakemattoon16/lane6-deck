@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lane6 — Where Your Jobs Go to Die</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #1c1e21;
+  --orange: #FF6B00;
+  --white: #EDE9E3;
+  --gray: #8A9099;
+  --steel: #2E3338;
+  --dark: #141618;
+  --red: #cc4040;
+  --green: #3d9e50;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Barlow', sans-serif;
+  color: var(--white);
+}
+
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Caution stripe top bar */
+.stripe {
+  height: 9px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    -52deg,
+    var(--orange) 0px,
+    var(--orange) 11px,
+    var(--bg) 11px,
+    var(--bg) 22px
+  );
+}
+
+.slide-num {
+  position: absolute;
+  bottom: 16px;
+  right: 22px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--gray);
+  opacity: 0.5;
+}
+
+/* Click nav zones */
+.nav-prev, .nav-next {
+  position: fixed;
+  top: 0;
+  height: 100%;
+  width: 10%;
+  z-index: 500;
+  cursor: pointer;
+}
+.nav-prev { left: 0; }
+.nav-next { right: 0; }
+
+/* ── SLIDE 1: TITLE ────────────────────────────────── */
+#s1 {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--dark);
+}
+
+.s1-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,107,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,0,0.04) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.s1-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: repeating-linear-gradient(
+    -52deg,
+    var(--orange) 0px,
+    var(--orange) 11px,
+    var(--dark) 11px,
+    var(--dark) 22px
+  );
+}
+
+.s1-content {
+  position: relative;
+  z-index: 2;
+}
+
+.s1-hook {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(54px, 8vw, 106px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.s1-hook .accent { color: var(--orange); }
+
+.s1-sub {
+  font-family: 'Barlow', sans-serif;
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 400;
+  color: var(--gray);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 52px;
+}
+
+.s1-wordmark {
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--orange);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.s1-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--gray);
+  opacity: 0.35;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* ── SLIDE 2: THE LEAK ─────────────────────────────── */
+#s2 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 56px 52px;
+}
+
+#s2 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(24px, 3.2vw, 44px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 30px;
+}
+
+.leak-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  flex: 1;
+}
+
+.leak-card {
+  background: var(--steel);
+  border-left: 5px solid var(--orange);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leak-card .lc-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.leak-card .lc-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+.leak-card .lc-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+/* ── PAIN POINT SLIDES 3-6 ─────────────────────────── */
+.pain .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 80px 60px;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.pain-head {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(38px, 5.5vw, 78px);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 30px;
+}
+
+.stat-block {
+  background: var(--steel);
+  border-left: 7px solid var(--orange);
+  padding: 20px 30px;
+  margin-bottom: 26px;
+}
+
+.stat-block .stat {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(42px, 5.8vw, 82px);
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.stat-block .stat-desc {
+  font-size: clamp(15px, 1.8vw, 20px);
+  color: var(--white);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.pt {
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--gray);
+  padding-left: 18px;
+  border-left: 2px solid var(--steel);
+  line-height: 1.45;
+}
+
+/* ── SLIDE 7: ROI CALCULATOR ───────────────────────── */
+#s7 { background: #111315; }
+
+#s7 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 56px 52px;
+}
+
+#s7 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(22px, 2.8vw, 38px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 26px;
+}
+
+.roi-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  flex: 1;
+  align-items: center;
+}
+
+.sliders-col {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sl-group label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 11px;
+}
+
+.sl-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.sl-val {
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.sl-input-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.sl-unit {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+}
+
+input.sl-input {
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--orange);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--orange);
+  outline: none;
+  text-align: right;
+  padding: 0 2px 1px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input.sl-input::-webkit-outer-spin-button,
+input.sl-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input.sl-input:focus {
+  border-bottom-color: var(--white);
+}
+
+#txt-calls { width: 52px; }
+#txt-close { width: 52px; }
+#txt-job   { width: 80px; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border-radius: 0;
+  background: var(--steel);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  background: var(--orange);
+  border-radius: 0;
+  cursor: pointer;
+  border: 3px solid var(--white);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  background: var(--orange);
+  border-radius: 0;
+  cursor: pointer;
+  border: 3px solid var(--white);
+  box-sizing: border-box;
+}
+
+.results-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-block {
+  background: var(--steel);
+  padding: 26px 36px;
+  border-top: 5px solid var(--orange);
+}
+
+.result-block .rb-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+
+.result-block .rb-val {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.rb-monthly .rb-val { font-size: clamp(44px, 5.5vw, 68px); }
+.rb-yearly .rb-val  { font-size: clamp(56px, 7vw, 90px); }
+
+.result-block .rb-sub {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 5px;
+}
+
+/* ── SLIDE 8: WHAT LANE6 DOES ──────────────────────── */
+#s8 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 56px 52px;
+}
+
+#s8 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+#s8 .slide-sub {
+  font-size: clamp(14px, 1.6vw, 19px);
+  color: var(--gray);
+  margin-bottom: 28px;
+}
+
+.fn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.fn-card {
+  background: var(--steel);
+  padding: 20px 22px;
+  border-bottom: 4px solid var(--orange);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fn-card .fn-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--orange);
+}
+
+.fn-card .fn-body {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+/* ── SLIDE 9: FLOW DIAGRAM ─────────────────────────── */
+#s9 {
+  background: #141618;
+}
+
+#s9 .s9-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,107,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,0,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+#s9 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 48px 52px;
+  position: relative;
+  z-index: 1;
+}
+
+#s9 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(22px, 2.8vw, 38px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+#s9 .slide-sub {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+
+.flow-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── SLIDE 10: BEFORE / AFTER ──────────────────────── */
+#s10 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 48px 52px;
+}
+
+#s10 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(22px, 2.8vw, 38px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.ba-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ba-col { display: flex; flex-direction: column; gap: 9px; }
+
+.ba-header {
+  font-family: 'Oswald', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px 18px;
+}
+
+.ba-before .ba-header { background: #261818; color: var(--red); border-left: 5px solid var(--red); }
+.ba-after  .ba-header { background: #172017; color: var(--green); border-left: 5px solid var(--green); }
+
+.ba-row {
+  padding: 12px 18px;
+  font-size: clamp(12px, 1.4vw, 15px);
+  line-height: 1.45;
+}
+
+.ba-before .ba-row { background: #1e1414; color: #bb8888; border-left: 2px solid #3a2020; }
+.ba-after  .ba-row { background: #141e14; color: #88bb88; border-left: 2px solid #203a20; }
+
+/* ── SLIDE 11: WHAT YOU GET ────────────────────────── */
+#s11 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 56px 52px;
+}
+
+#s11 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.deliverables {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.dlv {
+  background: var(--steel);
+  padding: 20px 22px;
+  border-top: 5px solid var(--orange);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dlv .dlv-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.dlv .dlv-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+
+.dlv .dlv-body {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+/* ── SLIDE 12: NEXT STEPS ──────────────────────────── */
+#s12 { background: var(--dark); }
+
+#s12 .inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 80px 60px;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+#s12 .slide-h {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 44px;
+}
+
+.steps { display: flex; flex-direction: column; gap: 22px; margin-bottom: 52px; }
+
+.step { display: flex; align-items: flex-start; gap: 22px; }
+
+.step-n {
+  font-family: 'Oswald', sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 54px;
+}
+
+.step-body { padding-top: 6px; }
+
+.step-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: var(--gray);
+  line-height: 1.45;
+}
+
+.cta {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(20px, 2.6vw, 34px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--orange);
+}
+
+#s12 .s12-wordmark {
+  position: absolute;
+  bottom: 44px;
+  right: 56px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--orange);
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+  <div class="nav-prev" onclick="prevSlide()"></div>
+  <div class="nav-next" onclick="nextSlide()"></div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 1: TITLE
+  ─────────────────────────────────────────────────── -->
+  <div class="slide active" id="s1">
+    <div class="s1-grid"></div>
+    <div class="s1-stripe"></div>
+    <div class="s1-content">
+      <div class="s1-hook">
+        Where Your<br>
+        <span class="accent">Jobs Go</span><br>
+        to Die
+      </div>
+      <div class="s1-sub">Four ways you are losing revenue right now</div>
+      <div class="s1-wordmark">Lane6 &nbsp;&nbsp;|&nbsp;&nbsp; lane6.ai</div>
+    </div>
+    <div class="s1-hint">Press F for fullscreen &nbsp;&mdash;&nbsp; Arrow keys or spacebar to advance</div>
+    <div class="slide-num">01 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 2: THE LEAK
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s2">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="slide-h">The Leak: Four Ways Jobs Disappear</div>
+      <div class="leak-grid">
+        <div class="leak-card">
+          <div class="lc-num">01</div>
+          <div class="lc-label">Missed and Slow Follow-Up</div>
+          <div class="lc-desc">Lead calls, hits voicemail, hires whoever answers first. You never knew they called.</div>
+        </div>
+        <div class="leak-card">
+          <div class="lc-num">02</div>
+          <div class="lc-label">Slow Booking</div>
+          <div class="lc-desc">Days of back-and-forth texts just to land on a date. Customer keeps shopping the whole time.</div>
+        </div>
+        <div class="leak-card">
+          <div class="lc-num">03</div>
+          <div class="lc-label">Reschedule Black Hole</div>
+          <div class="lc-desc">Customer pushes the job. Nobody chases it. It quietly disappears off your radar.</div>
+        </div>
+        <div class="leak-card">
+          <div class="lc-num">04</div>
+          <div class="lc-label">No Live View</div>
+          <div class="lc-desc">Jobs live in texts, sticky notes, and your head. Nothing is visible. Nothing updates.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">02 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 3: SPEED TO LEAD
+  ─────────────────────────────────────────────────── -->
+  <div class="slide pain" id="s3">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="eyebrow">Pain Point 01</div>
+      <div class="pain-head">The First One<br>to Answer<br>Wins the Job</div>
+      <div class="stat-block">
+        <div class="stat">78%</div>
+        <div class="stat-desc">of jobs go to the first company that responds to the inquiry</div>
+      </div>
+      <div class="points">
+        <div class="pt">A missed call is not a missed call. It is a job handed directly to a competitor.</div>
+        <div class="pt">Every hour you go without responding, the odds of landing the job cut in half.</div>
+        <div class="pt">Your voicemail is not a safety net. For most leads, it is the end of the conversation.</div>
+      </div>
+    </div>
+    <div class="slide-num">03 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 4: SLOW BOOKING
+  ─────────────────────────────────────────────────── -->
+  <div class="slide pain" id="s4">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="eyebrow">Pain Point 02</div>
+      <div class="pain-head">Every Hour<br>They Wait,<br>They Shop</div>
+      <div class="stat-block">
+        <div class="stat">3 days</div>
+        <div class="stat-desc">average time from first contact to a confirmed booking through text and phone tag</div>
+      </div>
+      <div class="points">
+        <div class="pt">While you are playing phone tag, three other contractors are getting estimate requests from the same customer.</div>
+        <div class="pt">Booking should take minutes, not days. Every delay is an open window for the customer to keep looking.</div>
+        <div class="pt">The customer who felt great about you on the call feels nothing three days later. The connection is gone.</div>
+      </div>
+    </div>
+    <div class="slide-num">04 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 5: RESCHEDULE BLACK HOLE
+  ─────────────────────────────────────────────────── -->
+  <div class="slide pain" id="s5">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="eyebrow">Pain Point 03</div>
+      <div class="pain-head">Cancelled Jobs<br>Do Not Come<br>Back on Their Own</div>
+      <div class="stat-block">
+        <div class="stat">60%</div>
+        <div class="stat-desc">of rescheduled jobs are never recovered when there is no follow-up system in place</div>
+      </div>
+      <div class="points">
+        <div class="pt">Customer texts "can we push to next week" and you never see that job again.</div>
+        <div class="pt">Nobody chased it. The job is still live in the customer's head. You just stopped being an option.</div>
+        <div class="pt">Reschedules without recovery are silent revenue loss. They never show up anywhere. You just wonder why it got quiet.</div>
+      </div>
+    </div>
+    <div class="slide-num">05 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 6: WHITEBOARD PROBLEM
+  ─────────────────────────────────────────────────── -->
+  <div class="slide pain" id="s6">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="eyebrow">Pain Point 04</div>
+      <div class="pain-head">If It Lives<br>in Your Head,<br>It Has One<br>Point of Failure</div>
+      <div class="points" style="margin-top: 16px;">
+        <div class="pt">When you are under the sink, nobody else knows where that job stands.</div>
+        <div class="pt">You cannot hold ten active jobs in your head and follow up on all of them. Something always drops.</div>
+        <div class="pt">If your truck breaks down, your whole pipeline is sitting on the side of the road with it.</div>
+        <div class="pt">The business should not stop when you step away from your phone. Right now it does.</div>
+      </div>
+    </div>
+    <div class="slide-num">06 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 7: ROI CALCULATOR
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s7">
+    <div class="stripe" style="background: repeating-linear-gradient(-52deg, var(--orange) 0px, var(--orange) 11px, #111315 11px, #111315 22px);"></div>
+    <div class="inner">
+      <div class="slide-h">What Are Missed Calls Actually Costing You?</div>
+      <div class="roi-layout">
+        <div class="sliders-col">
+          <div class="sl-group">
+            <label>
+              <span class="sl-label">Missed Calls per Week</span>
+              <input type="number" class="sl-input" id="txt-calls" min="1" max="999" step="1" value="5">
+            </label>
+            <input type="range" id="sl-calls" min="1" max="50" value="5" step="1">
+          </div>
+          <div class="sl-group">
+            <label>
+              <span class="sl-label">Close Rate</span>
+              <div class="sl-input-wrap">
+                <input type="number" class="sl-input" id="txt-close" min="0.1" max="100" step="0.1" value="30">
+                <span class="sl-unit">%</span>
+              </div>
+            </label>
+            <input type="range" id="sl-close" min="1" max="100" value="30" step="1">
+          </div>
+          <div class="sl-group">
+            <label>
+              <span class="sl-label">Average Job Value</span>
+              <div class="sl-input-wrap">
+                <span class="sl-unit">$</span>
+                <input type="number" class="sl-input" id="txt-job" min="1" max="999999" step="1" value="2500">
+              </div>
+            </label>
+            <input type="range" id="sl-job" min="250" max="25000" value="2500" step="250">
+          </div>
+        </div>
+        <div class="results-col">
+          <div class="result-block rb-monthly">
+            <div class="rb-label">Walking Out the Door Each Month</div>
+            <div class="rb-val" id="res-monthly">$1,500</div>
+            <div class="rb-sub">in jobs you never knew you lost</div>
+          </div>
+          <div class="result-block rb-yearly">
+            <div class="rb-label">Lost Per Year</div>
+            <div class="rb-val" id="res-yearly">$18,000</div>
+            <div class="rb-sub">silently, without a single line item to show for it</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">07 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 8: WHAT LANE6 DOES
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s8">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="slide-h">We Build It. We Run It. You Run Jobs.</div>
+      <div class="slide-sub">Lane6 is the system operator behind your business, not software you manage.</div>
+      <div class="fn-grid">
+        <div class="fn-card">
+          <div class="fn-title">Every Call Answered</div>
+          <div class="fn-body">Miss a call and a text fires back within seconds. Lead captured. Conversation started before you even know it rang.</div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-title">Every Lead Followed Up</div>
+          <div class="fn-body">Nobody falls through the cracks. Every inquiry gets a follow-up sequence until they book or say stop.</div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-title">Booking Runs Itself</div>
+          <div class="fn-body">Customer picks a time. Confirmation goes out. Reminders send automatically. No phone tag required.</div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-title">Reschedules Get Chased</div>
+          <div class="fn-body">When a job moves, the system follows up automatically and gets it rebooked. Jobs do not quietly disappear.</div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-title">Every Job Visible, Live</div>
+          <div class="fn-body">One live board. Every job, every status, every customer. Updates in real time. Works from your phone.</div>
+        </div>
+        <div class="fn-card">
+          <div class="fn-title">We Operate All of It</div>
+          <div class="fn-body">We set it up. We run it. We fix it when anything changes. You do not manage any of this.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">08 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 9: HOW IT WORKS (flow diagram)
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s9">
+    <div class="s9-grid"></div>
+    <div class="stripe" style="background: repeating-linear-gradient(-52deg, var(--orange) 0px, var(--orange) 11px, #141618 11px, #141618 22px);"></div>
+    <div class="inner">
+      <div class="slide-h">One Job. Start to Finish.</div>
+      <div class="slide-sub">What happens on Lane6 from the moment a call comes in</div>
+      <div class="flow-wrap">
+        <svg viewBox="0 0 1060 310" width="100%" style="max-height: 100%; overflow: visible;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+              <polygon points="0 0, 9 3.5, 0 7" fill="#FF6B00"/>
+            </marker>
+            <marker id="arr-dash" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+              <polygon points="0 0, 9 3.5, 0 7" fill="#FF6B00" opacity="0.7"/>
+            </marker>
+          </defs>
+
+          <!-- ── Main boxes, top row, y=30..115 ── -->
+
+          <!-- Box 1: Call -->
+          <rect x="8" y="30" width="158" height="86" fill="#2E3338" stroke="#FF6B00" stroke-width="2"/>
+          <text x="87" y="66" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#FF6B00">CALL COMES IN</text>
+          <text x="87" y="85" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Lead contacts you</text>
+          <text x="87" y="100" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">by phone or text</text>
+
+          <!-- Arrow 1 to 2 -->
+          <line x1="166" y1="73" x2="212" y2="73" stroke="#FF6B00" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Box 2: Response -->
+          <rect x="212" y="30" width="158" height="86" fill="#2E3338" stroke="#FF6B00" stroke-width="2"/>
+          <text x="291" y="66" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#FF6B00">INSTANT RESPONSE</text>
+          <text x="291" y="85" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Text back in seconds.</text>
+          <text x="291" y="100" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Lead captured.</text>
+
+          <!-- Arrow 2 to 3 -->
+          <line x1="370" y1="73" x2="416" y2="73" stroke="#FF6B00" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Box 3: Booked -->
+          <rect x="416" y="30" width="158" height="86" fill="#2E3338" stroke="#FF6B00" stroke-width="2"/>
+          <text x="495" y="66" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#FF6B00">BOOKED</text>
+          <text x="495" y="85" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Customer picks a time.</text>
+          <text x="495" y="100" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Confirmation sent.</text>
+
+          <!-- Arrow 3 to 4 -->
+          <line x1="574" y1="73" x2="620" y2="73" stroke="#FF6B00" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Box 4: Reminded -->
+          <rect x="620" y="30" width="158" height="86" fill="#2E3338" stroke="#FF6B00" stroke-width="2"/>
+          <text x="699" y="66" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#FF6B00">REMINDED</text>
+          <text x="699" y="85" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Auto reminders go out.</text>
+          <text x="699" y="100" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">No-shows drop sharply.</text>
+
+          <!-- Arrow 4 to 5 (normal path) -->
+          <line x1="778" y1="73" x2="824" y2="73" stroke="#FF6B00" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Box 5: Live -->
+          <rect x="824" y="30" width="158" height="86" fill="#2E3338" stroke="#FF6B00" stroke-width="2"/>
+          <text x="903" y="66" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#FF6B00">JOB STATUS LIVE</text>
+          <text x="903" y="85" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Visible. Updated.</text>
+          <text x="903" y="100" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Nothing slips.</text>
+
+          <!-- ── Reschedule bypass ── -->
+
+          <!-- "if rescheduled..." label -->
+          <text x="699" y="136" text-anchor="middle" font-family="Barlow,sans-serif" font-size="10" fill="#8A9099" font-style="italic">if rescheduled...</text>
+
+          <!-- Down from Box 4 bottom center -->
+          <line x1="699" y1="116" x2="699" y2="160" stroke="#FF6B00" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-dash)"/>
+
+          <!-- Recovery box -->
+          <rect x="594" y="163" width="210" height="72" fill="#1e1408" stroke="#FF6B00" stroke-width="1.5" stroke-dasharray="7,4"/>
+          <text x="699" y="196" text-anchor="middle" font-family="Oswald,sans-serif" font-size="13" font-weight="700" fill="#FF6B00">AUTO FOLLOW-UP</text>
+          <text x="699" y="213" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Reschedule chased.</text>
+          <text x="699" y="227" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#8A9099">Job gets rebooked.</text>
+
+          <!-- Route from recovery box right edge (804, 199)
+               right to (860, 199) -- clears Box 4 right edge (778) and is below all top boxes (y=30-116)
+               up to (860, 116) -- enters Box 5 bottom area from below
+               Arrow points up into Box 5 bottom -->
+          <polyline
+            points="804,199 860,199 860,116"
+            fill="none"
+            stroke="#FF6B00"
+            stroke-width="1.8"
+            stroke-dasharray="6,4"
+            marker-end="url(#arr-dash)"/>
+
+          <!-- Label: Lane6 operates all of this -->
+          <text x="1040" y="73" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="12" font-weight="600" fill="#FF6B00" letter-spacing="2" transform="rotate(90,1040,73)">LANE6 OPERATES ALL OF THIS</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-num">09 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 10: BEFORE / AFTER
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s10">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="slide-h">Before vs. After</div>
+      <div class="ba-split">
+        <div class="ba-col ba-before">
+          <div class="ba-header">Before Lane6</div>
+          <div class="ba-row">Phone goes to voicemail. Lead moves on without a word.</div>
+          <div class="ba-row">Three days of texts and calls just to lock in a job date.</div>
+          <div class="ba-row">Customer cancels. Nobody follows up. Job disappears silently.</div>
+          <div class="ba-row">No idea where a job stands unless you personally make a call.</div>
+          <div class="ba-row">Sick day, truck issue, or a busy week and the whole pipeline stalls.</div>
+          <div class="ba-row">Revenue lives in your head. Falls out when things get busy.</div>
+        </div>
+        <div class="ba-col ba-after">
+          <div class="ba-header">After Lane6</div>
+          <div class="ba-row">Miss a call, text fires back within seconds. Lead engaged immediately.</div>
+          <div class="ba-row">Customer books a time. Confirmation and reminders go out automatically.</div>
+          <div class="ba-row">Reschedule triggers a follow-up sequence. Job gets recovered.</div>
+          <div class="ba-row">Every job is visible. Every status updates live, from your phone.</div>
+          <div class="ba-row">System keeps running whether you are on-site, off, or unreachable.</div>
+          <div class="ba-row">Nothing lives in your head. It lives in the system. Always.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">10 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 11: WHAT YOU GET
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s11">
+    <div class="stripe"></div>
+    <div class="inner">
+      <div class="slide-h">What You Get, in Plain Terms</div>
+      <div class="deliverables">
+        <div class="dlv">
+          <div class="dlv-num">01</div>
+          <div class="dlv-title">Missed-Call Text Back</div>
+          <div class="dlv-body">Every missed call gets an instant text response. Lead captured before they dial the next number on their list.</div>
+        </div>
+        <div class="dlv">
+          <div class="dlv-num">02</div>
+          <div class="dlv-title">Automatic Follow-Up</div>
+          <div class="dlv-body">Every inquiry gets followed up until they book or tell you they are not interested. Nobody goes quiet on you.</div>
+        </div>
+        <div class="dlv">
+          <div class="dlv-num">03</div>
+          <div class="dlv-title">Booking That Runs Itself</div>
+          <div class="dlv-body">Customer picks their time. Confirmations and reminders go out without you lifting a finger.</div>
+        </div>
+        <div class="dlv">
+          <div class="dlv-num">04</div>
+          <div class="dlv-title">Reschedule Recovery</div>
+          <div class="dlv-body">When a job moves, the system chases it automatically and gets it back on the calendar. No silent losses.</div>
+        </div>
+        <div class="dlv">
+          <div class="dlv-num">05</div>
+          <div class="dlv-title">One Live Job Board</div>
+          <div class="dlv-body">Every job, every status, in one place. Updates in real time. Works from your phone on the road.</div>
+        </div>
+        <div class="dlv">
+          <div class="dlv-num">06</div>
+          <div class="dlv-title">We Run All of It</div>
+          <div class="dlv-body">Lane6 builds and operates everything. You do not manage software. You run your business.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-num">11 / 12</div>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       SLIDE 12: NEXT STEPS
+  ─────────────────────────────────────────────────── -->
+  <div class="slide" id="s12">
+    <div class="stripe" style="background: repeating-linear-gradient(-52deg, var(--orange) 0px, var(--orange) 11px, #141618 11px, #141618 22px);"></div>
+    <div class="inner">
+      <div class="slide-h">How We Get Started</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-title">We map your current setup</div>
+            <div class="step-desc">One call. We look at how leads come in, how you book, and where things are falling through. About 30 minutes.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-title">We build and configure your system</div>
+            <div class="step-desc">We set everything up to match how your business actually runs. You test it. We adjust until it is exactly right.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-title">We hand you the wheel and stay under the hood</div>
+            <div class="step-desc">You run jobs. We run the system. When something needs to change, we change it. You call us, not a support ticket.</div>
+          </div>
+        </div>
+      </div>
+      <div class="cta">Let's look at your numbers together.</div>
+    </div>
+    <div class="s12-wordmark">Lane6 &nbsp;&nbsp;|&nbsp;&nbsp; lane6.ai</div>
+    <div class="slide-num">12 / 12</div>
+  </div>
+
+</div><!-- /deck -->
+
+<script>
+(function() {
+  var current = 0;
+  var slides = document.querySelectorAll('.slide');
+  var total = slides.length;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    current = ((n % total) + total) % total;
+    slides[current].classList.add('active');
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  window.nextSlide = next;
+  window.prevSlide = prev;
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      next();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      prev();
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function(){});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+  });
+
+  // ROI Calculator
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function calcROI() {
+    var calls = parseFloat(document.getElementById('txt-calls').value) || 0;
+    var close = parseFloat(document.getElementById('txt-close').value) / 100 || 0;
+    var job   = parseFloat(document.getElementById('txt-job').value)   || 0;
+
+    var weekly  = calls * close * job;
+    var monthly = weekly * 4.33;
+    var yearly  = weekly * 52;
+
+    document.getElementById('res-monthly').textContent = fmt(monthly);
+    document.getElementById('res-yearly').textContent  = fmt(yearly);
+  }
+
+  // Sync range -> text input
+  function rangeToText(rangeId, txtId) {
+    var v = document.getElementById(rangeId).value;
+    document.getElementById(txtId).value = v;
+    calcROI();
+  }
+
+  // Sync text input -> range (clamp to slider bounds)
+  function textToRange(txtId, rangeId) {
+    var t = document.getElementById(txtId);
+    var r = document.getElementById(rangeId);
+    var v = parseFloat(t.value);
+    if (!isNaN(v)) {
+      r.value = Math.min(Math.max(v, parseFloat(r.min)), parseFloat(r.max));
+    }
+    calcROI();
+  }
+
+  document.getElementById('sl-calls').addEventListener('input', function() { rangeToText('sl-calls', 'txt-calls'); });
+  document.getElementById('sl-close').addEventListener('input', function() { rangeToText('sl-close', 'txt-close'); });
+  document.getElementById('sl-job'  ).addEventListener('input', function() { rangeToText('sl-job',   'txt-job');   });
+
+  document.getElementById('txt-calls').addEventListener('input', function() { textToRange('txt-calls', 'sl-calls'); });
+  document.getElementById('txt-close').addEventListener('input', function() { textToRange('txt-close', 'sl-close'); });
+  document.getElementById('txt-job'  ).addEventListener('input', function() { textToRange('txt-job',   'sl-job');   });
+
+  // Stop arrow keys on number inputs from advancing slides
+  document.querySelectorAll('input.sl-input').forEach(function(el) {
+    el.addEventListener('keydown', function(e) { e.stopPropagation(); });
+  });
+
+  calcROI();
+})();
+</script>
+</body>
+</html>
